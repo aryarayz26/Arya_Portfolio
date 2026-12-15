@@ -7,22 +7,22 @@ window.PORTFOLIO_DATA = {
   profile: {
     name: "Arya S",
     initials: "AS",
-    roleTitle: "AI / ML Product Manager • CSPO®",
+    roleTitle: "Enterprise AI & Platform Product Work",
     headline: "Hello, I'm Arya S.",
     subheadline:
-      "Product Manager with 4 years of enterprise AI & UX experience at IBM. I turn ambiguous customer research into scoped 0-to-1 PRDs, human-in-the-loop agentic workflows, and build-ready specs.",
-    availability: "Available for AI / ML PM roles • Relocating to UAE",
+      "At IBM, I turned customer research into MVP scope, testable requirements, and engineering handoffs. My WebSphere case study shows where AI could help during an incident and where administrators retained control.",
+    availability: "Open to Product Manager and Technical Product Owner roles",
     location: "Kerala, India → UAE",
     travel: "30–50% travel",
     email: "aryasobha2608@outlook.com",
     linkedin: "https://www.linkedin.com/in/arya-sobha",
     github: "",
-    resumeUrl: "#contact",
+    resumeUrl: "resume.html",
     snapshotStats: [
-      { label: "Experience", value: "4 Yrs (IBM)" },
+      { label: "Experience", value: "IBM Enterprise Software" },
       { label: "Certification", value: "CSPO (2026–28)" },
-      { label: "Focus", value: "0-to-1 AI & HITL" },
-      { label: "Alignment", value: "6–8 wks → Days" }
+      { label: "Focus", value: "Discovery & MVP Scope" },
+      { label: "Featured case", value: "WebSphere 10 AI" }
     ]
   },
 
@@ -35,7 +35,7 @@ window.PORTFOLIO_DATA = {
       points: [
         {
           title: "Triangulate quant + qual",
-          detail: "Pair broad survey signals (94+ responses) with deep enterprise interviews to separate loud outliers from systemic workflow friction."
+          detail: "Pair broad survey signals (94 responses) with deep enterprise interviews to separate loud outliers from systemic workflow friction."
         },
         {
           title: "Map existing toolchains",
@@ -102,12 +102,12 @@ window.PORTFOLIO_DATA = {
     {
       id: "align",
       label: "How I Align",
-      headline: "Shared specs and clickable prototypes collapse 6-week alignment cycles.",
+      headline: "Shared specifications and clickable prototypes help teams agree on scope.",
       takeaway: "My instinct: Replace ambiguous doc handoffs with living specs and scenario walkthroughs.",
       points: [
         {
           title: "BMAD spec synthesis",
-          detail: "Consolidate scattered research, architecture notes, and decisions into one structured spec—cutting alignment from 6–8 weeks to days."
+          detail: "Consolidate research, architecture notes, and decisions into one specification that the team can review together."
         },
         {
           title: "Prototype-driven reviews",
@@ -129,16 +129,16 @@ window.PORTFOLIO_DATA = {
     experience: [
       {
         period: "2022 — 2026",
-        role: "Product Designer & AI Product Scoping",
+        role: "Enterprise Software and AI Product Work",
         org: "IBM (Enterprise Middleware & AI)",
         note: "Led customer discovery, 9-section PRDs, agentic diagnostic scoping, BMAD specs & 9-week milestone delivery.",
         highlight: true
       },
       {
         period: "Assignment",
-        role: "Product Marketing & Win/Loss PM",
+        role: "Product Management Development Assignment",
         org: "IBM (Cloud Pak for Applications)",
-        note: "Interviewed 80+ stakeholders on lost deals; analyzed win/loss data in Power BI & Excel for positioning reviews."
+        note: "Contacted 80+ marketers to investigate lost deals; analyzed win/loss data in Power BI & Excel for positioning reviews."
       },
       {
         period: "2018 — 2022",
@@ -168,7 +168,7 @@ window.PORTFOLIO_DATA = {
     ],
     credentials: [
       { title: "Certified Scrum Product Owner (CSPO)", meta: "Scrum Alliance • Aug 2026 – Aug 2028" },
-      { title: "Location & Mobility", meta: "Relocating to UAE (60-Day Visit Visa)" },
+      { title: "Location & Mobility", meta: "Open to relocation to the UAE" },
       { title: "Travel & Availability", meta: "Available immediately • 30–50% travel" }
     ]
   },
@@ -199,6 +199,12 @@ window.PORTFOLIO_DATA = {
         }
       ],
       "diagramType": "investigator",
+      "evidence": [
+        { "label": "Customer finding", "detail": "Five of seven enterprise accounts already used scripts or AI-assisted monitoring workflows." },
+        { "label": "MVP decision", "detail": "Embed the investigation in the WebSphere Admin Console. Show evidence and a recommended next step, with live changes under administrator control." },
+        { "label": "Acceptance criterion", "detail": "Given a known issue such as a hung thread in a test environment, the assistant explains the likely cause, cites supporting evidence, and recommends at least one next action." }
+      ],
+      "relatedStudy": "bmad-spec-story-studio-velocity",
       "metrics": [
         {
           "value": "5 of 7",
@@ -284,7 +290,7 @@ window.PORTFOLIO_DATA = {
         "I built WAS AI Story Studio to prototype how teams could review acceptance criteria, raise engineering questions, and turn an approved story into an IBM Carbon UI brief.",
         "For a future pilot, I would compare time to the first evidence-backed next step with the existing troubleshooting workflow. I would also track whether administrators accepted, revised, or rejected recommendations."
       ],
-      "result": "Product Management and Engineering formally signed off on the investigation design after 14 review cycles over nine weeks. The project reflection reports that requirements alignment went from 6–8 weeks to days with the BMAD-assisted workflow.",
+      "result": "Product Management and Engineering formally signed off on the investigation design after 14 review cycles over nine weeks. The project reflection reports that the time Product and Engineering spent agreeing on requirements went from 6–8 weeks to days with the BMAD-assisted workflow.",
       "economics": {
         "volumeLabel": "Monthly investigations (illustrative assumption)",
         "rateLabel": "Resolved without escalation (illustrative assumption)",
@@ -314,9 +320,9 @@ window.PORTFOLIO_DATA = {
       category: "AI Platform • System Architecture & Roadmap",
       type: "6-Month Roadmap & Handoff",
       readTime: "6 min read",
-      title: "Runtime Decision & Fix-Handoff Architecture",
+      title: "Runtime Intelligence: Sequencing the Fix Handoff",
       tagline:
-        "Defined a 6-month cross-product roadmap bridging AI root-cause diagnosis with a separate Runtime Intelligence fix-execution engine—eliminating duplicate engineering.",
+        "I documented dependencies for a proposed six-month roadmap connecting AI-assisted diagnosis to a separate, administrator-approved fix workflow.",
       problemShort: "Diagnosis AI could explain failures, but teams lacked a safe, auditable path from recommendation to verified production fix.",
       solutionShort: "Clean contract handoff: AI diagnoses & recommends; human approves; dedicated execution engine patches & verifies baseline.",
       specTable: [
@@ -326,9 +332,9 @@ window.PORTFOLIO_DATA = {
       ],
       diagramType: "handoff",
       metrics: [
-        { value: "4 / 7", label: "Interviewed enterprises enforcing strict BYO-LLM governance", highlight: true },
+        { value: "8 → 5", label: "Customer opportunity areas grouped into product priorities", highlight: true },
         { value: "5 Phases", label: "Detect → Diagnose → Approve → Execute → Verify Loop" },
-        { value: "0 Engines", label: "Duplicate execution engines built inside diagnostic UI" }
+        { value: "6 months", label: "Proposed roadmap planning window" }
       ],
       roadmap: {
         v1: {
@@ -379,7 +385,7 @@ window.PORTFOLIO_DATA = {
         "Added a BYO-LLM & MCP integration track in Month 3 so security-conscious enterprises could plug in approved internal models without leaking telemetry."
       ],
       result:
-        "Prevented scope creep across two engineering orgs, clarified Phase 1 vs. Phase 2 investment gates, and aligned stakeholders around a safe 'Diagnose → Approve → Execute → Verify' closed loop.",
+        "The proposed roadmap clarified the handoff between diagnosis and execution. It gave Product and Engineering a way to review which capabilities and approvals had to be in place before execution could be explored.",
       economics: {
         volumeLabel: "Monthly Production Incidents",
         rateLabel: "Remediated via Approved Handoff",
@@ -389,7 +395,7 @@ window.PORTFOLIO_DATA = {
         defaultResolutionRate: 35
       },
       metadata: [
-        { label: "Role", value: "Product Scoping, Dependency & Roadmap Lead" },
+        { label: "Role", value: "Product scoping and roadmap dependency mapping" },
         { label: "Artifacts", value: "6-Month Dependency Map, Capability Coverage Matrix, Governance Spec" },
         { label: "Confidentiality", value: "Sanitized architectural abstraction — internal details omitted" }
       ]
@@ -397,6 +403,7 @@ window.PORTFOLIO_DATA = {
     {
       index: "03",
       slug: "bmad-spec-story-studio-velocity",
+      supportingStudy: true,
       category: "PM Operations • Spec-to-Prototype System",
       type: "Process & Tooling Case Study",
       readTime: "5 min read",
@@ -464,7 +471,7 @@ window.PORTFOLIO_DATA = {
         "Built and walked stakeholders through an interactive prototype studio across 14 review cycles so trade-offs (e.g., chat vs. persistent investigation workspace) were resolved visually."
       ],
       result:
-        "Reduced requirements alignment overhead from 6–8 weeks to days, preserved full traceability for engineering estimation, and hit 8 out of 8 workstream milestones in 9 weeks.",
+        "The project reflection reports that time spent agreeing on requirements went from 6–8 weeks to days. The workflow recorded decisions and open questions for Engineering and supported design sign-off in the same WebSphere workstream.",
       economics: {
         volumeLabel: "Monthly PM & Eng Alignment Hours",
         rateLabel: "Alignment Time Saved (%)",
@@ -474,7 +481,7 @@ window.PORTFOLIO_DATA = {
         defaultResolutionRate: 70
       },
       metadata: [
-        { label: "Role", value: "Workflow Architect & Product Owner (CSPO)" },
+        { label: "Role", value: "BMAD specification and Story Studio prototype" },
         { label: "Method", value: "BMAD Synthesis, Source Hierarchy, Interactive Story Studio" },
         { label: "Outcome", value: "Design & Engineering Sign-Off in 9 Weeks" }
       ]
@@ -483,7 +490,7 @@ window.PORTFOLIO_DATA = {
       index: "04",
       slug: "dealpulse-0to1-win-loss-ai-prd",
       category: "0-to-1 AI Spec • B2B SaaS & GTM",
-      type: "0-to-1 Hypothetical PRD",
+      type: "Independent Product Concept",
       readTime: "7 min read",
       title: "DealPulse AI: 0-to-1 Win/Loss Intelligence Copilot",
       tagline:
@@ -493,13 +500,13 @@ window.PORTFOLIO_DATA = {
       specTable: [
         { k: "Domain", v: "B2B Product Intelligence" },
         { k: "Scope", v: "0-to-1 PRD + Eval Rubric" },
-        { k: "Origin", v: "80+ Deal Loss Interviews" }
+        { k: "Origin", v: "Outreach to 80+ Marketers" }
       ],
       diagramType: "dealpulse",
       metrics: [
         { value: "> 90%", label: "Target objection-citation precision on golden eval dataset", highlight: true },
-        { value: "< 45s", label: "Time to synthesize cross-quarter lost-deal drivers" },
-        { value: "3x", label: "Faster product positioning updates per business review" }
+        { value: "< 45s", label: "Target time to synthesise cross-quarter lost-deal drivers" },
+        { value: "3x", label: "Hypothesis for faster positioning updates per business review" }
       ],
       roadmap: {
         v1: {
@@ -560,7 +567,7 @@ window.PORTFOLIO_DATA = {
       },
       metadata: [
         { label: "Type", value: "0-to-1 Portfolio Case Study & PRD" },
-        { label: "Grounded In", value: "Real 80+ Stakeholder Win/Loss Research Experience" },
+        { label: "Grounded In", value: "IBM win/loss research involving outreach to 80+ marketers" },
         { label: "Focus", value: "Eval Rubrics, Taxonomy Grounding, GTM Adoption Guardrails" }
       ]
     }

@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arya S — AI / ML Product Manager</title>
+  <title>Arya S — Enterprise AI &amp; Platform Product Work</title>
   <meta
     name="description"
-    content="Arya S — AI / ML Product Manager & CSPO. 0-to-1 PRDs, human-in-the-loop agentic workflows, and enterprise AI discovery."
+    content="Arya S’s portfolio of enterprise AI and platform product work at IBM."
   />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -19,24 +19,126 @@
 <body>
   <!-- HOME PORTFOLIO VIEW -->
   <div id="home-view">
-    <!-- 01. INTRO CURTAIN (Pure Black — Jiya Style) -->
-    <section id="intro" class="intro-curtain">
-      <div class="intro-top">
-        <span class="mono-micro">AI / ML PRODUCT MANAGEMENT 2026</span>
-        <a href="#hello" class="intro-skip">SKIP INTRO ↓</a>
-      </div>
+    <div class="graph-canvas">
+      <header class="minimal-nav">
+        <div class="container minimal-nav-inner">
+          <a href="#hello" class="avatar-pill" aria-label="Arya S home">
+            <span class="avatar-circle" id="brand-initials">AS</span>
+            <span class="avatar-label" id="brand-name">ARYA S</span>
+          </a>
 
-      <div class="intro-center">
-        <h1 class="intro-wordmark" aria-label="Portfolio">PORTFOLIO</h1>
-        <p class="intro-sub">ARYA S — ENTERPRISE AI, 0-TO-1 PRDs &amp; AGENTIC SYSTEMS</p>
-      </div>
+          <nav class="minimal-links" aria-label="Primary navigation">
+            <a href="#about">About me</a>
+            <a href="#works">Projects</a>
+            <a href="#background">Background</a>
+            <a href="#contact">Contact</a>
+          </nav>
+        </div>
+      </header>
 
-      <div class="intro-bottom">
-        <a href="#room" class="scroll-enter-btn">SCROLL TO ENTER ↓</a>
-      </div>
-    </section>
+      <section id="hello" class="hero-section">
+        <div class="container hero-wrapper">
+          <div class="hero-meta-row">
+            <span class="mono-micro">Enterprise AI &amp; Platform Product Work</span>
+            <span class="pill-tag" id="availability-pill">OPEN TO PRODUCT ROLES</span>
+          </div>
 
-    <!-- 02. INTERACTIVE "LIGHTS ON" STUDIO ROOM (#room) -->
+          <div class="hero-display-grid">
+            <div class="hero-name-col">
+              <h1 class="hero-display-name">
+                <span>ARYA</span>
+                <span class="name-indent">S.</span>
+              </h1>
+              <p class="hero-mono-sub" id="hero-subheadline">At IBM, I turned customer research into MVP scope, testable requirements, and engineering handoffs.</p>
+              <div class="hero-pills">
+                <a href="#case-study/enterprise-runtime-ai-investigator" class="pill-btn pill-btn-solid">Read WebSphere 10 AI</a>
+                <a id="resume-link" href="resume.html" class="pill-btn pill-btn-outline">View résumé</a>
+                <a href="#contact" class="pill-btn pill-btn-outline">Get in touch</a>
+              </div>
+            </div>
+
+            <div class="hero-card-col">
+              <div class="portrait-spec-card">
+                <div class="spec-card-head">
+                  <span class="mono-micro">IBM PRODUCT WORK</span>
+                  <span class="pill-tag pill-tag-dark" id="dossier-location">KERALA → UAE</span>
+                </div>
+                <div class="monogram-canvas" aria-hidden="true">
+                  <div class="dither-grid"></div>
+                  <span class="monogram-big" id="dossier-initials">AS</span>
+                </div>
+                <div class="spec-card-rows" id="snapshot-stats"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Continuous architectural SVG line flowing into #about -->
+          <div class="connector-line-wrap" aria-hidden="true">
+            <svg viewBox="0 0 800 90" class="connector-svg" preserveAspectRatio="none">
+              <path
+                d="M 140 0 C 140 48, 380 28, 380 90"
+                fill="none"
+                stroke="#000000"
+                stroke-width="1.6"
+                stroke-dasharray="4 4"
+              />
+              <circle cx="140" cy="4" r="3.5" fill="#000000" />
+              <circle cx="380" cy="86" r="3.5" fill="#000000" />
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <section id="works" class="works-section" tabindex="-1">
+        <div class="container">
+          <h2 class="display-heading-sm">Selected work</h2>
+          <div class="works-toolbar">
+            <p class="works-note">
+              Case studies on IBM product work and an independent AI product concept.
+            </p>
+            <div class="filter-pills" id="category-filters" role="group" aria-label="Filter case studies"></div>
+          </div>
+
+          <div class="works-grid" id="projects-grid"></div>
+        </div>
+      </section>
+
+      <!-- 04. ABOUT ME (#about) -->
+      <section id="about" class="about-section">
+        <div class="container">
+          <div class="about-frame">
+            <div class="about-head">
+              <span class="mono-micro">00 / PROFILE</span>
+              <h2 class="display-heading">ABOUT ME</h2>
+            </div>
+
+            <p class="about-bio" id="about-bio"></p>
+
+            <div class="mind-strip" id="mind-tabs" role="tablist" aria-label="Product principles"></div>
+            <div class="mind-detail" id="mind-panel" role="tabpanel"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. 2x2 BENTO BACKGROUND GRID (#background) -->
+      <section id="background" class="bento-section">
+        <div class="container">
+          <div class="section-intro">
+            <span class="mono-micro">01 / CAPABILITIES &amp; TRACK RECORD</span>
+            <h2 class="display-heading-sm">BACKGROUND.</h2>
+          </div>
+
+          <div class="bento-grid">
+            <div class="bento-card" id="bento-exp"></div>
+            <div class="bento-card bento-card-black" id="bento-skills"></div>
+            <div class="bento-card" id="bento-toolkit"></div>
+            <div class="bento-card" id="bento-creds"></div>
+          </div>
+        </div>
+      </section>
+
+      <details class="container optional-studio">
+        <summary>Explore the interactive studio</summary>
     <section id="room" class="room-section" data-lit="false">
       <div class="room-spotlight" id="room-spotlight" aria-hidden="true"></div>
 
@@ -96,131 +198,7 @@
         <a href="#hello" class="room-explore hidden" id="room-explore">LET'S EXPLORE ↓</a>
       </div>
     </section>
-
-    <!-- 03. MINIMAL STICKY HEADER + ASYMMETRICAL HERO (#hello) -->
-    <div class="graph-canvas">
-      <header class="minimal-nav">
-        <div class="container minimal-nav-inner">
-          <a href="#hello" class="avatar-pill" aria-label="Arya S home">
-            <span class="avatar-circle" id="brand-initials">AS</span>
-            <span class="avatar-label" id="brand-name">ARYA S</span>
-          </a>
-
-          <nav class="minimal-links" aria-label="Primary navigation">
-            <a href="#about">About me</a>
-            <a href="#works">Projects</a>
-            <a href="#background">Background</a>
-            <a href="#contact">Contact</a>
-          </nav>
-        </div>
-      </header>
-
-      <section id="hello" class="hero-section">
-        <div class="container hero-wrapper">
-          <div class="hero-meta-row">
-            <span class="mono-micro" id="hero-greeting">Hello!! I am</span>
-            <span class="pill-tag" id="availability-pill">CSPO® • RELOCATING TO UAE</span>
-          </div>
-
-          <div class="hero-display-grid">
-            <div class="hero-name-col">
-              <h2 class="hero-display-name">
-                <span>ARYA</span>
-                <span class="name-indent">S.</span>
-              </h2>
-              <p class="hero-mono-sub" id="hero-subheadline"></p>
-              <div class="hero-pills">
-                <a href="#works" class="pill-btn pill-btn-solid">Explore case studies →</a>
-                <a href="#contact" class="pill-btn pill-btn-outline">Get in touch</a>
-              </div>
-            </div>
-
-            <div class="hero-card-col">
-              <div class="portrait-spec-card">
-                <div class="spec-card-head">
-                  <span class="mono-micro">DOSSIER // 2026</span>
-                  <span class="pill-tag pill-tag-dark" id="dossier-location">KERALA → UAE</span>
-                </div>
-                <div class="monogram-canvas" aria-hidden="true">
-                  <div class="dither-grid"></div>
-                  <span class="monogram-big" id="dossier-initials">AS</span>
-                </div>
-                <div class="spec-card-rows" id="snapshot-stats"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Continuous architectural SVG line flowing into #about -->
-          <div class="connector-line-wrap" aria-hidden="true">
-            <svg viewBox="0 0 800 90" class="connector-svg" preserveAspectRatio="none">
-              <path
-                d="M 140 0 C 140 48, 380 28, 380 90"
-                fill="none"
-                stroke="#000000"
-                stroke-width="1.6"
-                stroke-dasharray="4 4"
-              />
-              <circle cx="140" cy="4" r="3.5" fill="#000000" />
-              <circle cx="380" cy="86" r="3.5" fill="#000000" />
-            </svg>
-          </div>
-        </div>
-      </section>
-
-      <!-- 04. ABOUT ME (#about) -->
-      <section id="about" class="about-section">
-        <div class="container">
-          <div class="about-frame">
-            <div class="about-head">
-              <span class="mono-micro">00 / PROFILE</span>
-              <h2 class="display-heading">ABOUT ME</h2>
-            </div>
-
-            <p class="about-bio" id="about-bio"></p>
-
-            <div class="mind-strip" id="mind-tabs" role="tablist" aria-label="Product principles"></div>
-            <div class="mind-detail" id="mind-panel" role="tabpanel"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 05. 2x2 BENTO BACKGROUND GRID (#background) -->
-      <section id="background" class="bento-section">
-        <div class="container">
-          <div class="section-intro">
-            <span class="mono-micro">01 / CAPABILITIES &amp; TRACK RECORD</span>
-            <h2 class="display-heading-sm">BACKGROUND.</h2>
-          </div>
-
-          <div class="bento-grid">
-            <div class="bento-card" id="bento-exp"></div>
-            <div class="bento-card bento-card-black" id="bento-skills"></div>
-            <div class="bento-card" id="bento-toolkit"></div>
-            <div class="bento-card" id="bento-creds"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 06. SELECTED WORKS MARQUEE + CARD ROW (#works) -->
-      <section id="works" class="works-section">
-        <div class="works-marquee" aria-hidden="true">
-          <div class="marquee-track">
-            <span>Selected works. &nbsp;·&nbsp; AI / ML Product Management 2026 &nbsp;·&nbsp; 0-to-1 PRDs &amp; HITL Specs &nbsp;·&nbsp; </span>
-            <span>Selected works. &nbsp;·&nbsp; AI / ML Product Management 2026 &nbsp;·&nbsp; 0-to-1 PRDs &amp; HITL Specs &nbsp;·&nbsp; </span>
-          </div>
-        </div>
-
-        <div class="container">
-          <div class="works-toolbar">
-            <p class="works-note">
-              Confidential IBM client names, internal revenue figures, and unreleased telemetry are omitted. Click any work to open the full PRD &amp; spec breakdown.
-            </p>
-            <div class="filter-pills" id="category-filters" role="group" aria-label="Filter case studies"></div>
-          </div>
-
-          <div class="works-grid" id="projects-grid"></div>
-        </div>
-      </section>
+      </details>
 
       <!-- 07. CONTACT ME (#contact) -->
       <section id="contact" class="contact-section">
@@ -229,7 +207,7 @@
             <span class="mono-micro">CONTACT ME</span>
             <h2 class="contact-title">Let's build together.</h2>
             <p class="contact-desc">
-              Actively interviewing for Mid-Level AI / ML Product Manager roles. Relocating to the UAE and open to global / hybrid teams.
+              Open to Product Manager and Technical Product Owner opportunities in the UAE.
             </p>
             <div class="contact-pills" id="contact-actions"></div>
           </div>
@@ -239,7 +217,7 @@
   </div>
 
   <!-- CASE STUDY & PRD READER VIEW (Monochrome Architectural Style) -->
-  <article id="case-study-view" class="case-reader hidden" aria-live="polite"></article>
+  <article id="case-study-view" class="case-reader hidden" aria-labelledby="case-title"></article>
 
   <!-- 08. 3-COLUMN MONOCHROME FOOTER -->
   <footer class="site-footer">
@@ -256,11 +234,9 @@
         <div>
           <h4 class="footer-heading">CURRENTLY</h4>
           <p class="footer-copy">
-            CSPO® Certified (2026–2028) • 4 Years Enterprise Product &amp; AI Experience at IBM • Relocating to UAE.
+            Certified Scrum Product Owner · Open to relocation to the UAE.
           </p>
-          <p class="footer-copy" style="margin-top:8px;">
-            IBM case studies present sanitized product craft only—no confidential client or internal data.
-          </p>
+
         </div>
       </div>
 

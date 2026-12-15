@@ -12,6 +12,7 @@
 
   const $ = (id) => document.getElementById(id);
 
+  const primaryStudies = data.caseStudies.filter((study) => !study.supportingStudy);
   let activeFilter = "All";
   let activeMindId = data.mindBubbles[0].id;
 
@@ -215,11 +216,12 @@
     $("brand-name").textContent = p.name.toUpperCase();
     $("availability-pill").textContent = p.availability.toUpperCase();
     $("hero-subheadline").textContent = p.subheadline;
+    $("resume-link").href = p.resumeUrl;
     $("dossier-location").textContent = p.location.toUpperCase();
     $("dossier-initials").textContent = p.initials;
 
     $("about-bio").textContent =
-      "I am a Certified Scrum Product Owner (CSPO®) with 4 years of enterprise product & AI experience at IBM. I turn messy enterprise interviews, customer surveys, and competitive benchmarks into structured 0-to-1 PRDs, human-in-the-loop agentic workflows, and build-ready engineering specs—while keeping confidential client and internal telemetry strictly private.";
+      "I am a Certified Scrum Product Owner. At IBM, I used interviews, surveys, and competitive research to define product requirements and work with engineers on enterprise AI and platform workflows.";
 
     $("snapshot-stats").innerHTML = p.snapshotStats
       .map(
@@ -243,10 +245,10 @@
       <p class="footer-copy" style="margin-top:6px;">${esc(p.location)} • ${esc(p.travel)}</p>
     `;
 
-    $("footer-cases").innerHTML = data.caseStudies
+    $("footer-cases").innerHTML = primaryStudies
       .map(
         (cs) => `
-        <a class="footer-link" href="#case-study/${esc(cs.slug)}">${esc(cs.index)}. ${esc(cs.title)}</a>
+        <a class="footer-link" href="#case-study/${esc(cs.slug)}">${esc(cs.title)}</a>
       `
       )
       .join("");
@@ -367,7 +369,7 @@
 
   function getCategories() {
     const set = new Set(["All"]);
-    data.caseStudies.forEach((cs) => set.add(cs.category.split("•")[0].trim()));
+    primaryStudies.forEach((cs) => set.add(cs.category.split("•")[0].trim()));
     return Array.from(set);
   }
 
@@ -397,16 +399,15 @@
   function renderProjects() {
     const list =
       activeFilter === "All"
-        ? data.caseStudies
-        : data.caseStudies.filter((cs) => cs.category.startsWith(activeFilter));
+        ? primaryStudies
+        : primaryStudies.filter((cs) => cs.category.startsWith(activeFilter));
 
     $("projects-grid").innerHTML = list
       .map(
         (cs) => `
-        <article class="work-card" data-slug="${esc(cs.slug)}" tabindex="0" role="button" aria-label="Open case study ${esc(cs.title)}">
+        <a class="work-card" href="#case-study/${esc(cs.slug)}">
           <div>
             <div class="work-index-row">
-              <span class="work-index">${esc(cs.index)}.</span>
               <span class="pill-tag">${esc(cs.type)}</span>
             </div>
 
@@ -432,25 +433,13 @@
               </tbody>
             </table>
 
-            <span class="work-open-link">Open case study &amp; PRD →</span>
+            <span class="work-open-link">Read case study</span>
           </div>
-        </article>
+        </a>
       `
       )
       .join("");
 
-    $("projects-grid").querySelectorAll(".work-card").forEach((card) => {
-      const open = () => {
-        window.location.hash = `#case-study/${card.getAttribute("data-slug")}`;
-      };
-      card.addEventListener("click", open);
-      card.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          open();
-        }
-      });
-    });
   }
 
   function formatCurrency(num) {
@@ -485,7 +474,9 @@
     }
 
     const cs = data.caseStudies[idx];
-    const nextCs = data.caseStudies[(idx + 1) % data.caseStudies.length];
+    const primaryIndex = primaryStudies.indexOf(cs);
+    const nextCs = primaryStudies[(primaryIndex + 1) % primaryStudies.length];
+    const related = data.caseStudies.find((study) => study.slug === cs.relatedStudy);
 
     $("home-view").classList.add("hidden");
     const reader = $("case-study-view");
@@ -500,12 +491,11 @@
 
         <header class="reader-header">
           <div class="reader-index-line">
-            <span class="reader-idx">${esc(cs.index)}.</span>
             <span class="pill-tag">${esc(cs.category)}</span>
             <span class="pill-tag pill-tag-dark">${esc(cs.type)}</span>
             <span class="mono-micro">${esc(cs.readTime)}</span>
           </div>
-          <h1 class="reader-title">${esc(cs.title)}</h1>
+          <h1 class="reader-title" id="case-title" tabindex="-1">${esc(cs.title)}</h1>
           <p class="reader-tagline">${esc(cs.tagline)}</p>
         </header>
 
@@ -527,8 +517,21 @@
             .join("")}
         </div>
 
+        ${cs.evidence ? `
+          <section class="reader-card">
+            <h2>Requirements excerpt</h2>
+            <p>Adapted from the WebSphere investigation specification.</p>
+            <ol class="evidence-chain">
+              ${cs.evidence.map(({ label, detail }) => `
+                <li><strong>${esc(label)}</strong><p>${esc(detail)}</p></li>
+              `).join("")}
+            </ol>
+            ${related ? `<a href="#case-study/${esc(related.slug)}">Read how I used BMAD and WAS AI Story Studio</a>` : ""}
+          </section>
+        ` : ""}
+
         <section class="reader-card">
-          <h2>PRD Scope &amp; Roadmap Matrix (Shipped vs. Cut)</h2>
+          <h2>Scope and roadmap</h2>
           <div class="rm-cols">
             <div class="rm-col rm-col-v1">
               <div class="rm-col-head">
@@ -600,7 +603,8 @@
         </section>
 
         <section class="reader-card">
-          <h2>Illustrative AI Unit Economics Simulator</h2>
+          <h2>Illustrative economics model</h2>
+          <p>All inputs are assumptions. Values are modelled estimates.</p>
           <div class="econ-grid">
             <div class="econ-controls">
               <div class="slider-group">
@@ -613,7 +617,7 @@
                   type="range"
                   min="500"
                   max="20000"
-                  step="500"
+                  step="100"
                   value="${cs.economics.defaultMonthlyTickets}"
                 />
               </div>
@@ -698,20 +702,23 @@
     rateInput.addEventListener("input", updateEconomics);
     updateEconomics();
 
+    $("case-title").focus({ preventScroll: true });
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
   function showHome(scrollAnchor) {
+    const returningFromCase = !$("case-study-view").classList.contains("hidden");
     $("case-study-view").classList.add("hidden");
     $("home-view").classList.remove("hidden");
     if (scrollAnchor) {
       if (scrollAnchor === "top") {
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        window.scrollTo({ top: 0 });
         return;
       }
       const target = $(scrollAnchor);
       if (target) {
-        setTimeout(() => target.scrollIntoView({ behavior: "smooth" }), 20);
+        if (returningFromCase) target.focus({ preventScroll: true });
+        target.scrollIntoView();
       }
     }
   }
