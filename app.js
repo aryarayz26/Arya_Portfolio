@@ -474,6 +474,7 @@
     }
 
     const cs = data.caseStudies[idx];
+    const collapseEconomics = cs.slug === "enterprise-runtime-ai-investigator";
     const primaryIndex = primaryStudies.indexOf(cs);
     const nextCs = primaryStudies[(primaryIndex + 1) % primaryStudies.length];
     const related = data.caseStudies.find((study) => study.slug === cs.relatedStudy);
@@ -602,9 +603,10 @@
           </div>
         </section>
 
-        <section class="reader-card">
-          <h2>Illustrative economics model</h2>
-          <p>All inputs are assumptions. Values are modelled estimates.</p>
+        ${collapseEconomics
+          ? '<details class="reader-card"><summary>Explore the illustrative economics model</summary>'
+          : '<section class="reader-card"><h2>Illustrative economics model</h2>'}
+          <p>All inputs are assumptions. These estimates are not measured customer savings.</p>
           <div class="econ-grid">
             <div class="econ-controls">
               <div class="slider-group">
@@ -655,7 +657,7 @@
               </div>
             </div>
           </div>
-        </section>
+        ${collapseEconomics ? "</details>" : "</section>"}
 
         <dl class="meta-dl">
           ${cs.metadata
