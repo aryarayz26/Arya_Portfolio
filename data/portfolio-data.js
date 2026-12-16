@@ -215,8 +215,8 @@ window.PORTFOLIO_DATA = {
           "label": "Product and Engineering review cycles before design sign-off"
         },
         {
-          "value": "6–8 weeks to days",
-          "label": "Reported improvement in requirements alignment time",
+          "value": "9 user stories",
+          "label": "Testable stories with acceptance criteria for Engineering",
           "highlight": true
         }
       ],
@@ -290,7 +290,7 @@ window.PORTFOLIO_DATA = {
         "I built WAS AI Story Studio to prototype how teams could review acceptance criteria, raise engineering questions, and turn an approved story into an IBM Carbon UI brief.",
         "For a future pilot, I would compare time to the first evidence-backed next step with the existing troubleshooting workflow. I would also track whether administrators accepted, revised, or rejected recommendations."
       ],
-      "result": "Product Management and Engineering formally signed off on the investigation design after 14 review cycles over nine weeks. The project reflection reports that the time Product and Engineering spent agreeing on requirements went from 6–8 weeks to days with the BMAD-assisted workflow.",
+      "result": "Product Management and Engineering formally signed off on the investigation design after 14 review cycles over nine weeks.",
       "economics": {
         "volumeLabel": "Monthly investigations (illustrative assumption)",
         "rateLabel": "Resolved without escalation (illustrative assumption)",
@@ -409,8 +409,8 @@ window.PORTFOLIO_DATA = {
       readTime: "5 min read",
       title: "BMAD Spec & Prototype Alignment Workflow",
       tagline:
-        "Collapsed cross-functional requirements alignment from 6–8 weeks to days by combining structured BMAD specifications with an interactive scenario review studio.",
-      problemShort: "Scattered research docs, slide decks, and engineering notes caused 6–8 week alignment delays and conflicting assumptions.",
+        "Combined structured BMAD specifications with an interactive scenario review studio to resolve open requirements with Product and Engineering.",
+      problemShort: "Scattered research docs, slide decks, and engineering notes made it hard to agree on requirements.",
       solutionShort: "Single source-hierarchy BMAD spec + clickable scenario walkthrough studio used across 14 rapid stakeholder reviews.",
       specTable: [
         { k: "Domain", v: "AI Product Ops & Alignment" },
@@ -471,7 +471,7 @@ window.PORTFOLIO_DATA = {
         "Built and walked stakeholders through an interactive prototype studio across 14 review cycles so trade-offs (e.g., chat vs. persistent investigation workspace) were resolved visually."
       ],
       result:
-        "The project reflection reports that time spent agreeing on requirements went from 6–8 weeks to days. The workflow recorded decisions and open questions for Engineering and supported design sign-off in the same WebSphere workstream.",
+        "The workflow recorded decisions and open questions for Engineering and supported design sign-off in the same WebSphere workstream.",
       economics: {
         volumeLabel: "Monthly PM & Eng Alignment Hours",
         rateLabel: "Alignment Time Saved (%)",
