@@ -1,253 +1,277 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arya S — Enterprise AI &amp; Platform Product Work</title>
-  <meta
-    name="description"
-    content="Arya S’s portfolio of enterprise AI and platform product work at IBM."
-  />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arya S — Enterprise AI & platform product work from IBM. Customer research, MVP scoping, testable requirements, and BMAD agentic workflows.">
+  <title>Arya S · Enterprise AI &amp; Platform Products</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
+
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css?v=4">
+  <link rel="stylesheet" href="css/case.css?v=4">
 </head>
 <body>
-  <!-- HOME PORTFOLIO VIEW -->
-  <div id="home-view">
-    <div class="graph-canvas">
-      <header class="minimal-nav">
-        <div class="container minimal-nav-inner">
-          <a href="#hello" class="avatar-pill" aria-label="Arya S home">
-            <span class="avatar-circle" id="brand-initials">AS</span>
-            <span class="avatar-label" id="brand-name">ARYA S</span>
-          </a>
+  <a class="skip-link" href="#hello">Skip to content</a>
 
-          <nav class="minimal-links" aria-label="Primary navigation">
-            <a href="#about">About me</a>
-            <a href="#works">Projects</a>
-            <a href="#background">Background</a>
-            <a href="#contact">Contact</a>
-          </nav>
-        </div>
-      </header>
+  <!-- Global subtle film grain overlay -->
+  <div class="grain" aria-hidden="true"></div>
 
-      <section id="hello" class="hero-section">
-        <div class="container hero-wrapper">
-          <div class="hero-meta-row">
-            <span class="mono-micro">Enterprise AI &amp; Platform Product Work</span>
-            <span class="pill-tag" id="availability-pill">OPEN TO PRODUCT ROLES</span>
-          </div>
-
-          <div class="hero-display-grid">
-            <div class="hero-name-col">
-              <h1 class="hero-display-name">
-                <span>ARYA</span>
-                <span class="name-indent">S.</span>
-              </h1>
-              <p class="hero-mono-sub" id="hero-subheadline">At IBM, I turned customer research into MVP scope, testable requirements, and engineering handoffs.</p>
-              <div class="hero-pills">
-                <a href="#case-study/enterprise-runtime-ai-investigator" class="pill-btn pill-btn-solid">Read WebSphere 10 AI</a>
-                <a id="resume-link" href="resume.html" class="pill-btn pill-btn-outline">View résumé</a>
-                <a href="#contact" class="pill-btn pill-btn-outline">Get in touch</a>
-              </div>
-            </div>
-
-            <div class="hero-card-col">
-              <div class="portrait-spec-card">
-                <div class="spec-card-head">
-                  <span class="mono-micro">IBM PRODUCT WORK</span>
-                  <span class="pill-tag pill-tag-dark" id="dossier-location">KERALA → UAE</span>
-                </div>
-                <div class="monogram-canvas" aria-hidden="true">
-                  <div class="dither-grid"></div>
-                  <span class="monogram-big" id="dossier-initials">AS</span>
-                </div>
-                <div class="spec-card-rows" id="snapshot-stats"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Continuous architectural SVG line flowing into #about -->
-          <div class="connector-line-wrap" aria-hidden="true">
-            <svg viewBox="0 0 800 90" class="connector-svg" preserveAspectRatio="none">
-              <path
-                d="M 140 0 C 140 48, 380 28, 380 90"
-                fill="none"
-                stroke="#000000"
-                stroke-width="1.6"
-                stroke-dasharray="4 4"
-              />
-              <circle cx="140" cy="4" r="3.5" fill="#000000" />
-              <circle cx="380" cy="86" r="3.5" fill="#000000" />
-            </svg>
-          </div>
-        </div>
-      </section>
-
-      <section id="works" class="works-section" tabindex="-1">
-        <div class="container">
-          <h2 class="display-heading-sm">Selected work</h2>
-          <div class="works-toolbar">
-            <p class="works-note">
-              Case studies on IBM product work and an independent AI product concept.
-            </p>
-            <div class="filter-pills" id="category-filters" role="group" aria-label="Filter case studies"></div>
-          </div>
-
-          <div class="works-grid" id="projects-grid"></div>
-        </div>
-      </section>
-
-      <!-- 04. ABOUT ME (#about) -->
-      <section id="about" class="about-section">
-        <div class="container">
-          <div class="about-frame">
-            <div class="about-head">
-              <span class="mono-micro">00 / PROFILE</span>
-              <h2 class="display-heading">ABOUT ME</h2>
-            </div>
-
-            <p class="about-bio" id="about-bio"></p>
-
-            <div class="mind-strip" id="mind-tabs" role="tablist" aria-label="Product principles"></div>
-            <div class="mind-detail" id="mind-panel" role="tabpanel"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 05. 2x2 BENTO BACKGROUND GRID (#background) -->
-      <section id="background" class="bento-section">
-        <div class="container">
-          <div class="section-intro">
-            <span class="mono-micro">01 / CAPABILITIES &amp; TRACK RECORD</span>
-            <h2 class="display-heading-sm">BACKGROUND.</h2>
-          </div>
-
-          <div class="bento-grid">
-            <div class="bento-card" id="bento-exp"></div>
-            <div class="bento-card bento-card-black" id="bento-skills"></div>
-            <div class="bento-card" id="bento-toolkit"></div>
-            <div class="bento-card" id="bento-creds"></div>
-          </div>
-        </div>
-      </section>
-
-      <details class="container optional-studio">
-        <summary>Explore the interactive studio</summary>
-    <section id="room" class="room-section" data-lit="false">
-      <div class="room-spotlight" id="room-spotlight" aria-hidden="true"></div>
-
-      <div class="room-sketch-layer" aria-hidden="true">
-        <!-- Minimal architectural workspace line-art SVG -->
-        <svg viewBox="0 0 1200 680" class="room-svg" xmlns="http://www.w3.org/2000/svg">
-          <!-- Hanging lamp cord & shade -->
-          <line x1="600" y1="0" x2="600" y2="155" stroke="currentColor" stroke-width="2" />
-          <path d="M535 215 L565 155 L635 155 L665 215 Z" fill="none" stroke="currentColor" stroke-width="2" />
-          <circle cx="600" cy="222" r="10" fill="currentColor" class="lamp-bulb" />
-
-          <!-- Subtle radial lamp glow (visible when lit) -->
-          <circle cx="600" cy="240" r="270" class="lamp-glow" />
-
-          <!-- Architectural room corners & floor horizon -->
-          <line x1="160" y1="80" x2="160" y2="480" stroke="currentColor" stroke-width="1.2" opacity="0.35" />
-          <line x1="1040" y1="80" x2="1040" y2="480" stroke="currentColor" stroke-width="1.2" opacity="0.35" />
-          <line x1="60" y1="530" x2="160" y2="480" stroke="currentColor" stroke-width="1.2" opacity="0.35" />
-          <line x1="1140" y1="530" x2="1040" y2="480" stroke="currentColor" stroke-width="1.2" opacity="0.35" />
-          <line x1="160" y1="480" x2="1040" y2="480" stroke="currentColor" stroke-width="1.2" opacity="0.35" />
-
-          <!-- Left wall whiteboard (PRD & Agent Flow Sketch) -->
-          <rect x="220" y="160" width="230" height="145" rx="6" fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.7" />
-          <rect x="242" y="185" width="54" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.6" />
-          <line x1="296" y1="199" x2="328" y2="199" stroke="currentColor" stroke-width="1.3" opacity="0.6" />
-          <rect x="328" y="185" width="54" height="28" rx="3" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.6" />
-          <line x1="242" y1="238" x2="418" y2="238" stroke="currentColor" stroke-width="1.2" opacity="0.45" />
-          <line x1="242" y1="258" x2="388" y2="258" stroke="currentColor" stroke-width="1.2" opacity="0.45" />
-          <line x1="242" y1="278" x2="352" y2="278" stroke="currentColor" stroke-width="1.2" opacity="0.45" />
-
-          <!-- Right wall framed blueprint -->
-          <rect x="770" y="175" width="185" height="125" rx="6" fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.7" />
-          <circle cx="820" cy="235" r="24" fill="none" stroke="currentColor" stroke-width="1.3" opacity="0.55" />
-          <line x1="860" y1="220" x2="930" y2="220" stroke="currentColor" stroke-width="1.3" opacity="0.55" />
-          <line x1="860" y1="242" x2="915" y2="242" stroke="currentColor" stroke-width="1.3" opacity="0.55" />
-
-          <!-- Center PM desk & monitor -->
-          <rect x="360" y="405" width="480" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2" />
-          <line x1="390" y1="421" x2="390" y2="520" stroke="currentColor" stroke-width="2" />
-          <line x1="810" y1="421" x2="810" y2="520" stroke="currentColor" stroke-width="2" />
-          <!-- Monitor -->
-          <rect x="525" y="315" width="150" height="75" rx="6" fill="none" stroke="currentColor" stroke-width="2" />
-          <line x1="600" y1="390" x2="600" y2="405" stroke="currentColor" stroke-width="2" />
-          <line x1="572" y1="405" x2="628" y2="405" stroke="currentColor" stroke-width="2" />
-          <!-- Notebook & coffee cup -->
-          <rect x="420" y="393" width="66" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.5" />
-          <rect x="720" y="381" width="24" height="24" rx="4" fill="none" stroke="currentColor" stroke-width="1.5" />
-        </svg>
+  <!-- Minimal top navigation (mockup layout + scroll hide/show + frosted glass) -->
+  <header class="site-nav" data-nav>
+    <div class="shell nav-inner">
+      <a class="nav-link nav-left" href="#works">Work</a>
+      <a class="nav-brand" href="#top" aria-label="Arya S home">Arya S</a>
+      <div class="nav-right">
+        <a class="nav-link" href="#achievements">Achievements</a>
+        <a class="nav-link" href="resume.html">Resume</a>
       </div>
-
-      <div class="room-ui">
-        <p class="room-hint" id="room-hint">MOVE YOUR CURSOR TO LOOK AROUND</p>
-        <button type="button" class="lights-switch" id="lights-toggle" aria-pressed="false">
-          <span class="switch-dot"></span>
-          <span id="lights-label">LIGHTS ON</span>
-        </button>
-        <a href="#hello" class="room-explore hidden" id="room-explore">LET'S EXPLORE ↓</a>
-      </div>
-    </section>
-      </details>
-
-      <!-- 07. CONTACT ME (#contact) -->
-      <section id="contact" class="contact-section">
-        <div class="container">
-          <div class="contact-panel">
-            <span class="mono-micro">CONTACT ME</span>
-            <h2 class="contact-title">Let's build together.</h2>
-            <p class="contact-desc">
-              Open to Product Manager and Technical Product Owner opportunities in the UAE.
-            </p>
-            <div class="contact-pills" id="contact-actions"></div>
-          </div>
-        </div>
-      </section>
+      <button class="nav-burger" type="button" data-nav-burger aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+      </button>
     </div>
+  </header>
+
+  <nav class="nav-sheet" data-nav-sheet aria-label="Mobile navigation">
+    <a href="#about">About</a>
+    <a href="#background">Spec Sheet</a>
+    <a href="#bmad">BMAD Agents</a>
+    <a href="#works">Work</a>
+    <a href="#achievements">Achievements</a>
+    <a href="resume.html">Resume</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <div id="home-view">
+    <main id="top">
+      <!-- HERO + ABOUT WRAP (interactive blueprint grid spotlight) -->
+      <div class="flow-wrap" data-grid data-cursor-grid>
+        <section class="hero" id="hello" aria-labelledby="hero-title">
+          <div class="shell hero-stage">
+            <div class="hero-copy">
+              <div class="hero-status" aria-hidden="true">
+                <span class="hero-status-dot"></span>
+                <span>CSPO · Enterprise AI · Open to UAE roles</span>
+              </div>
+              <p class="hero-greeting" data-slide-x data-hero-greeting>Hi, I’m Arya.</p>
+              <h1 class="hero-title" id="hero-title">
+                <span class="hero-line" data-letter-drop data-immediate="true" data-hero-line="1">Enterprise AI &amp;</span>
+                <span class="hero-line" data-letter-drop data-immediate="true" data-hero-line="2">platform products</span>
+              </h1>
+
+              <div class="hero-sage-box" data-fade-up data-hero-box data-immediate="true">
+                <p class="hero-lead">
+                  At IBM, I used customer research to shape MVP scope, define testable requirements, and work with engineering on AI-assisted incident investigation.
+                </p>
+                <div class="hero-actions">
+                  <a class="btn btn-solid" href="#works">Case Studies <span class="btn-arrow" aria-hidden="true">→</span></a>
+                  <a class="btn btn-ghost" href="#contact">Hire Me</a>
+                </div>
+              </div>
+            </div>
+
+            <div class="hero-portrait-col" data-portrait-home>
+              <div class="portrait-travel" data-portrait-travel>
+                <div class="hero-portrait-frame" data-flow-start>
+                  <div class="hero-portrait-mask" data-portrait-mask>
+                    <img
+                      class="hero-portrait-img"
+                      data-portrait-img
+                      src="assets/img/arya.png?v=2"
+                      alt="Black and white portrait of Arya S"
+                      width="380"
+                      height="703"
+                    >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ABOUT ME — Portrait glides into the left sage frame on scroll -->
+        <section class="about-section" id="about" aria-labelledby="about-title">
+          <div class="shell about-grid">
+            <div class="about-portrait-stage" aria-hidden="true">
+              <div class="about-portrait-slot" data-portrait-target>
+                <div class="about-portrait-backdrop" data-about-frame>
+                  <div class="about-portrait-caption">
+                    <span>Arya S</span>
+                    <span>IBM · CSPO</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="about-inner">
+              <p class="about-kicker">01 · Profile</p>
+              <h2 class="about-title" id="about-title" data-letter-drop data-step="0.045">About me</h2>
+              <p class="about-text" data-word-reveal>
+                Product and UX professional with 4 years at IBM in B2B enterprise software, working across product discovery, UX design, requirements definition, and DevOps automation. I turn ambiguous customer pain into clear MVP scope, testable specifications, and human-in-the-loop AI workflows.
+              </p>
+              <span class="about-dot" data-about-dot aria-hidden="true"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- STEP 3: THE SPEC SHEET (grid sweep wipe + 4 numbered cards + top 5 logos) -->
+      <section class="spec-section" id="background" data-grid="sweep" aria-labelledby="spec-title">
+        <div class="shell" style="position:relative;z-index:2;">
+          <div class="spec-top">
+            <div>
+              <p class="spec-kicker">02 · Background</p>
+              <h2 class="spec-heading" id="spec-title" data-letter-drop data-step="0.04">The spec sheet.</h2>
+            </div>
+            <dl class="spec-dl" id="spec-dl"></dl>
+          </div>
+
+          <div class="spec-board">
+            <article class="spec-card spec-card-edu" data-fade-up data-y="44">
+              <div class="spec-card-head">
+                <span class="spec-card-label">Experience &amp; Education.</span>
+                <span class="spec-card-num">01.</span>
+              </div>
+              <ul class="exp-list" id="spec-exp-list"></ul>
+            </article>
+
+            <article class="spec-card spec-card-skills" data-fade-up data-delay="0.1" data-y="44">
+              <div class="spec-card-head">
+                <span class="spec-card-label">Skills.</span>
+                <span class="spec-card-num">02.</span>
+              </div>
+              <ul class="skills-list" id="spec-skills-list"></ul>
+            </article>
+
+            <article class="spec-card spec-card-tools" data-fade-up data-y="44">
+              <div class="spec-card-head">
+                <span class="spec-card-label">Software &amp; Stack.</span>
+                <span class="spec-card-num">03.</span>
+              </div>
+              <div class="tools-grid" id="spec-tools-grid"></div>
+            </article>
+
+            <article class="spec-card spec-card-clients" data-fade-up data-delay="0.1" data-y="44">
+              <div class="spec-card-head">
+                <span class="spec-card-label">Enterprise Accounts.</span>
+                <span class="spec-card-num">04.</span>
+              </div>
+              <p class="clients-sub">Top accounts represented in discovery &amp; gap-analysis research at IBM.</p>
+              <div class="clients-logos" id="spec-client-logos"></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- SLANTED MARQUEE BAND (-1.5deg, 40s continuous) -->
+      <div class="marquee-band" aria-hidden="true">
+        <div class="marquee-band-track" id="marquee-band-track"></div>
+      </div>
+
+      <!-- STEP 6: INTERACTIVE BMAD MULTI-AGENT WORKFLOW (replaces flashlight room) -->
+      <section class="bmad-section" id="bmad" aria-labelledby="bmad-title">
+        <div class="shell">
+          <div class="bmad-head">
+            <div>
+              <p class="spec-kicker">03 · Agentic Agile</p>
+              <h2 id="bmad-title" data-letter-drop data-step="0.035">BMAD Multi-Agent Workflow</h2>
+            </div>
+            <p>Click any agent or the append-only Decision Log below—or hit <strong>Trace flow</strong>—to see how shared specifications keep AI agents aligned.</p>
+          </div>
+          <div id="bmad-pipeline-root" data-fade-up data-y="32"></div>
+        </div>
+      </section>
+
+      <!-- STEP 4: SELECTED WORKS (scrolling marquee + 5 numbered cards + particle dispersion) -->
+      <section class="works-section" id="works" aria-label="Selected works">
+        <div class="works-marquee" aria-hidden="true">
+          <div class="works-marquee-track" id="works-marquee-track"></div>
+        </div>
+        <div class="shell">
+          <ol class="works-grid" id="works-grid"></ol>
+        </div>
+      </section>
+
+      <!-- ACHIEVEMENTS & CREDLY BADGES -->
+      <section class="achievements-section" id="achievements" aria-labelledby="ach-title">
+        <div class="shell">
+          <div class="ach-head">
+            <div>
+              <p class="spec-kicker">04 · Recognition &amp; Credentials</p>
+              <h2 id="ach-title" data-letter-drop data-step="0.035">Achievements.</h2>
+            </div>
+            <p>Awards, speaking, mentorship, and verified credentials earned across IBM, Scrum Alliance, Pendo, O'Reilly, and Cisco.</p>
+          </div>
+
+          <div class="achievements-grid" id="achievements-grid"></div>
+
+          <div class="credly-header">
+            <h3>Credly Badges (18)</h3>
+            <a class="ach-link" href="https://www.credly.com/users/arya-s.a55e1495/badges/credly" target="_blank" rel="noopener">View full Credly profile ↗</a>
+          </div>
+          <div class="credly-badges-grid" id="credly-badges-grid"></div>
+        </div>
+      </section>
+
+      <!-- STEP 5: CONTACT SWEEP -->
+      <section class="contact-section" id="contact" data-grid="sweep" aria-labelledby="contact-title">
+        <div class="shell contact-inner">
+          <p class="spec-kicker" data-fade-up data-y="20">05 · Contact</p>
+          <h2 class="contact-heading" id="contact-title" data-letter-drop data-step="0.03">Let’s build what ships next.</h2>
+          <p class="contact-desc" data-fade-up data-delay="0.15" data-y="24">
+            Open to Product Manager &amp; Technical Product Owner roles in the UAE. Reach out for opportunities, referrals, or a walkthrough of the WebSphere AI specs.
+          </p>
+          <div class="contact-actions" id="contact-actions" data-fade-up data-delay="0.25" data-y="24"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 3-COLUMN FOOTER -->
+    <footer class="site-footer">
+      <div class="shell">
+        <div class="footer-grid">
+          <div>
+            <h2 class="footer-heading">Contact</h2>
+            <div id="footer-contact"></div>
+          </div>
+          <div>
+            <h2 class="footer-heading">Selected Works</h2>
+            <div id="footer-works"></div>
+          </div>
+          <div>
+            <h2 class="footer-heading">Currently</h2>
+            <p class="footer-copy-text" id="footer-currently"></p>
+            <a class="footer-link" href="resume.html" style="margin-top:10px;">View printable résumé →</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span id="footer-copy">© Arya S</span>
+          <a class="footer-top-link" href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
   </div>
 
-  <!-- CASE STUDY & PRD READER VIEW (Monochrome Architectural Style) -->
-  <article id="case-study-view" class="case-reader hidden" aria-labelledby="case-title"></article>
+  <!-- CASE STUDY READER VIEW (#case-study/<slug>) -->
+  <article id="case-study-view" class="case-reader hidden" hidden aria-labelledby="case-title"></article>
 
-  <!-- 08. 3-COLUMN MONOCHROME FOOTER -->
-  <footer class="site-footer">
-    <div class="container">
-      <div class="footer-grid">
-        <div>
-          <h4 class="footer-heading">CONTACT</h4>
-          <div id="footer-contact"></div>
-        </div>
-        <div>
-          <h4 class="footer-heading">SELECTED WORKS</h4>
-          <div id="footer-cases"></div>
-        </div>
-        <div>
-          <h4 class="footer-heading">CURRENTLY</h4>
-          <p class="footer-copy">
-            Certified Scrum Product Owner · Open to relocation to the UAE.
-          </p>
-
-        </div>
-      </div>
-
-      <div class="footer-bottom">
-        <span id="footer-copy">© 2026 ARYA S</span>
-        <a href="#top" id="back-to-top" class="back-top">Back to top ↑</a>
-      </div>
-    </div>
-  </footer>
-
-  <script src="data/portfolio-data.js"></script>
-  <script src="app.js"></script>
+  <script src="js/data.js?v=4"></script>
+  <script src="js/smooth-scroll.js?v=3"></script>
+  <script src="js/motion.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/cursor-fx.js"></script>
+  <script src="js/portrait-travel.js"></script>
+  <script src="js/about.js"></script>
+  <script src="js/bmad-agents.js"></script>
+  <script src="js/particles.js"></script>
+  <script src="js/case-reader.js?v=4"></script>
+  <script src="js/nav.js"></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>

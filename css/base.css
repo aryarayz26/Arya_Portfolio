@@ -1,0 +1,367 @@
+/* ==========================================================================
+   BASE STYLES, FILM GRAIN, DYNAMIC GRID & MOTION PRIMITIVES
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 16px;
+  scroll-behavior: auto; /* Driven by smooth-scroll.js (Lenis physics) */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  transform: translateY(-160%);
+  transition: transform 0.25s var(--ease);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.shell {
+  width: min(100% - var(--pad) * 2, var(--container-max));
+  margin-inline: auto;
+}
+
+/* ==========================================================================
+   GLOBAL FILM GRAIN OVERLAY (exact Jiya feTurbulence recipe)
+   ========================================================================== */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-grain);
+  pointer-events: none;
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0.15  0 0 0 0 0.19  0 0 0 0 0.16  0 0 0 0.09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ==========================================================================
+   DYNAMIC GRID BACKGROUND (proximity tint + optional top-to-bottom sweep)
+   ========================================================================== */
+[data-grid] {
+  position: relative;
+}
+
+[data-grid]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-grid);
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--line) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, var(--line) 1.5px, transparent 1.5px);
+  background-size: calc(100% / 7) clamp(90px, calc(var(--u) * 180), 180px);
+  background-position: top center;
+}
+
+[data-grid="sweep"]::before {
+  clip-path: inset(0 0 var(--sweep-bottom, 100%) 0);
+  will-change: clip-path;
+}
+
+/* Interactive cursor blueprint glow layer over [data-cursor-grid] */
+[data-cursor-grid] {
+  position: relative;
+  --cx: 50%;
+  --cy: 30%;
+  --c-alpha: 0;
+}
+
+[data-cursor-grid]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: var(--z-grid);
+  pointer-events: none;
+  opacity: var(--c-alpha);
+  transition: opacity 0.4s var(--ease);
+  background-image:
+    radial-gradient(
+      340px circle at var(--cx) var(--cy),
+      rgba(206, 218, 196, 0.34),
+      rgba(232, 235, 224, 0.08) 48%,
+      transparent 74%
+    ),
+    linear-gradient(to right, rgba(38, 48, 42, 0.16) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(38, 48, 42, 0.16) 1px, transparent 1px);
+  background-size: 100% 100%, 44px 44px, 44px 44px;
+  -webkit-mask-image: radial-gradient(280px circle at var(--cx) var(--cy), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
+  mask-image: radial-gradient(280px circle at var(--cx) var(--cy), #000 0%, rgba(0, 0, 0, 0.45) 45%, transparent 78%);
+}
+
+/* Precision trailing cursor dot + morphing ring (fine pointer devices only) */
+.cursor-dot,
+.cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 120;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: opacity 0.25s var(--ease);
+}
+
+.cursor-dot {
+  width: 6px;
+  height: 6px;
+  margin-left: -3px;
+  margin-top: -3px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.cursor-ring {
+  width: 34px;
+  height: 34px;
+  margin-left: -17px;
+  margin-top: -17px;
+  border-radius: 50%;
+  border: 1px solid rgba(38, 48, 42, 0.45);
+  transition:
+    opacity 0.25s var(--ease),
+    width 0.35s var(--ease),
+    height 0.35s var(--ease),
+    margin 0.35s var(--ease),
+    background-color 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+
+.cursor-dot.is-visible,
+.cursor-ring.is-visible {
+  opacity: 1;
+}
+
+.cursor-ring.is-hover {
+  width: 54px;
+  height: 54px;
+  margin-left: -27px;
+  margin-top: -27px;
+  background: rgba(38, 48, 42, 0.06);
+  border-color: rgba(38, 48, 42, 0.7);
+}
+
+.cursor-ring.is-btn {
+  width: 62px;
+  height: 62px;
+  margin-left: -31px;
+  margin-top: -31px;
+  background: rgba(232, 235, 224, 0.28);
+  border-color: var(--ink);
+}
+
+.cursor-ring.is-down {
+  width: 26px;
+  height: 26px;
+  margin-left: -13px;
+  margin-top: -13px;
+}
+
+@media (max-width: 719px) {
+  [data-grid]::before {
+    background-size: 25% clamp(90px, 25vw, 150px);
+  }
+}
+
+/* ==========================================================================
+   BUTTONS — Bottom-Fill Inversion Hover (.55s cubic-bezier(.16,1,.3,1))
+   ========================================================================== */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 12px 28px;
+  border: 1px solid var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  cursor: pointer;
+  overflow: hidden;
+  z-index: 0;
+  transition: color 0.45s var(--ease), transform 0.25s var(--ease), border-color 0.45s var(--ease);
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.55s var(--ease);
+}
+
+.btn:hover::before,
+.btn:focus-visible::before {
+  transform: scaleY(1);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn .btn-arrow {
+  display: inline-block;
+  transition: transform 0.5s var(--ease);
+}
+
+.btn:hover .btn-arrow {
+  transform: translateX(6px);
+}
+
+.btn-solid {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-solid::before {
+  background: var(--sage);
+}
+
+.btn-solid:hover,
+.btn-solid:focus-visible {
+  color: var(--ink);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--ink);
+}
+
+.btn-ghost::before {
+  background: var(--ink);
+}
+
+.btn-ghost:hover,
+.btn-ghost:focus-visible {
+  color: var(--paper);
+}
+
+/* ==========================================================================
+   MOTION HELPERS — Exact Letter-Drop Mask & Fade-Up Defaults
+   ========================================================================== */
+.ld-line {
+  display: inline-flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+  padding-bottom: 0.14em;
+  margin-bottom: -0.14em;
+  vertical-align: bottom;
+}
+
+.ld-word {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.ld-char {
+  display: inline-block;
+  white-space: pre;
+  transform: translateY(135%) rotate(6deg);
+  transform-origin: 0% 100%;
+  will-change: transform;
+}
+
+.js-motion-ready .ld-char.is-in {
+  transform: translateY(0) rotate(0deg);
+}
+
+[data-fade-up] {
+  opacity: 0;
+  transform: translateY(36px);
+  will-change: opacity, transform;
+}
+
+[data-slide-x] {
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+/* Reduced motion: disable all animations & smooth transforms */
+@media (prefers-reduced-motion: reduce) {
+  .grain {
+    display: none;
+  }
+
+  .ld-char,
+  [data-fade-up],
+  [data-slide-x],
+  .hero-portrait-mask {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

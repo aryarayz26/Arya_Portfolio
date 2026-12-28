@@ -4,44 +4,78 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Arya S | Résumé</title>
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/case.css">
 </head>
 <body>
-  <main class="container resume-page">
-    <nav class="resume-nav" aria-label="Résumé navigation">
-      <a class="pill-btn pill-btn-outline" href="index.html">Back to portfolio</a>
-      <button class="pill-btn pill-btn-outline" type="button" id="print-resume">Print or save as PDF</button>
-    </nav>
-    <h1>Arya S</h1>
-    <p>Enterprise AI &amp; Platform Product Work · Certified Scrum Product Owner</p>
-    <p>Kerala, India · Open to relocation to the UAE</p>
-    <p><a href="mailto:aryasobha2608@outlook.com">aryasobha2608@outlook.com</a> · <a href="https://www.linkedin.com/in/arya-sobha">LinkedIn</a></p>
-    <h2>Summary</h2>
-    <p>I turn enterprise customer research into MVP scope, testable requirements and implementation-ready workflows. At IBM, I worked with Product and Engineering across enterprise middleware, AI-assisted troubleshooting and platform integrations.</p>
-    <h2>IBM · Enterprise software portfolio</h2>
-    <h3>UX Designer · January 2024 to October 2026</h3>
-    <ul>
-      <li>Synthesised research across seven enterprise accounts into eight opportunity areas and five Runtime Intelligence priorities. Benchmarked AIOps tools across 12 dimensions and reviewed a 94-response survey for customer environment context.</li>
-      <li>Authored a nine-section WebSphere AI PRD and nine backlog items with acceptance criteria. Designed a shared investigation workspace with evidence-backed recommendations and administrator control over live actions.</li>
-      <li>Consolidated five or more source documents into one BMAD specification and decision log. Built WAS AI Story Studio for stakeholder reviews and secured design sign-off after 14 review cycles over nine weeks.</li>
-      <li>Documented sequencing and integration dependencies for a proposed six-month WebSphere AI roadmap with Product and Engineering.</li>
-    </ul>
-    <p><strong>Product Management development assignment · CP4Apps</strong></p>
-    <ul>
-      <li>Used Power BI and Excel to analyse win/loss data and identify a regional buying-pattern hypothesis for validation.</li>
-    </ul>
-    <h3>DevOps Developer · October 2022 to December 2023</h3>
-    <ul>
-      <li>Migrated an internal Python release dashboard from ZenHub to GitHub Projects using REST and GraphQL, retaining visibility into Salesforce customer cases for weekly sprint reviews.</li>
-    </ul>
-    <h2>Skills</h2>
-    <p>Customer discovery, competitive benchmarking, MVP scoping, PRDs, acceptance criteria, roadmap dependencies, BMAD, Figma, IBM Carbon, Power BI, REST APIs and SQL.</p>
-    <h2>Certification and education</h2>
-    <p>Certified Scrum Product Owner · Scrum Alliance</p>
-    <p>B.Tech, Electronics and Communication Engineering · Sree Chitra Thirunal College of Engineering</p>
+  <main class="resume-shell" id="resume-root">
+    <p>Loading résumé…</p>
   </main>
+  <script src="js/data.js"></script>
   <script>
-    document.getElementById("print-resume").addEventListener("click", () => window.print());
+    (function () {
+      const d = window.PORTFOLIO_DATA;
+      if (!d) return;
+      const p = d.profile;
+      const esc = (s) => String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+
+      document.getElementById("resume-root").innerHTML = `
+        <nav class="resume-toolbar" aria-label="Résumé navigation">
+          <a class="btn btn-ghost" href="index.html">← Back to portfolio</a>
+          <button class="btn btn-solid" type="button" id="print-resume">Print / Save PDF</button>
+        </nav>
+
+        <header class="resume-header">
+          <h1>${esc(p.name)}</h1>
+          <p class="resume-role">${esc(p.roleTitle)} · ${esc(p.certification)}</p>
+          <p class="resume-meta">${esc(p.location)} · ${esc(p.openTo)} · <a href="mailto:${esc(p.email)}">${esc(p.email)}</a> · <a href="${esc(p.linkedin)}" target="_blank" rel="noopener">LinkedIn</a> · <a href="${esc(p.credly)}" target="_blank" rel="noopener">Credly</a></p>
+        </header>
+
+        <section class="resume-section">
+          <h2>Summary</h2>
+          <p>${esc(p.aboutBio)}</p>
+        </section>
+
+        <section class="resume-section">
+          <h2>Experience</h2>
+          ${d.experience
+            .filter((e) => e.bullets && e.bullets.length)
+            .map(
+              (e) => `
+              <article class="resume-exp-item">
+                <div class="resume-exp-head">
+                  <strong>${esc(e.role)} · ${esc(e.org)}</strong>
+                  <span>${esc(e.period)}</span>
+                </div>
+                <ul>${e.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+              </article>
+            `
+            )
+            .join("")}
+        </section>
+
+        <section class="resume-section">
+          <h2>Skills &amp; Tools</h2>
+          <p><strong>Product &amp; AI:</strong> ${esc(d.skills.join(" · "))}</p>
+          <p><strong>Tools &amp; Platforms:</strong> ${esc(d.tools.map((t) => t.name).join(" · "))}</p>
+          <p><strong>Languages:</strong> ${esc(p.languages.join(" · "))}</p>
+        </section>
+
+        <section class="resume-section">
+          <h2>Certification, Education &amp; Volunteering</h2>
+          <p><strong>${esc(p.certification)}</strong> · ${esc(p.certificationDates)}</p>
+          <p>${esc(p.education)}</p>
+          <p>${esc(p.volunteering)}</p>
+        </section>
+      `;
+
+      document.getElementById("print-resume").addEventListener("click", () => window.print());
+    })();
   </script>
 </body>
 </html>
