@@ -35,8 +35,8 @@
     ux: {
       title: "UX Agent",
       artifact: "SPEC.md (Canonical Source)",
-      summary: "Unified 5+ heterogeneous source docs into one shared SPEC.md with Carbon 2-panel investigation flows, risk annotations, and HITL approval gates.",
-      guardrail: "Single source of truth—cut requirements alignment from 6–8 weeks to days."
+      summary: "Unified 5+ diverse source docs into one shared SPEC.md with Carbon 2-panel investigation flows, risk annotations, and HITL approval gates.",
+      guardrail: "Single source of truth. Cut requirements alignment from 6–8 weeks to days."
     },
     architect: {
       title: "Architect Agent",

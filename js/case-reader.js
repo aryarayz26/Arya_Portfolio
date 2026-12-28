@@ -192,7 +192,7 @@
           ${cs.artifactImage
             ? `<img class="reader-artifact-img" src="${esc(cs.artifactImage)}" alt="${esc(cs.artifactAlt || cs.title)}">`
             : renderDiagramSvg(cs.diagramType)}
-          <figcaption class="reader-fig-cap">${esc(cs.artifactCaption || "Architecture & control-flow blueprint — internal revenue and private contact details omitted.")}</figcaption>
+          <figcaption class="reader-fig-cap">${esc(cs.artifactCaption || "Architecture & control-flow blueprint. Internal revenue and private contact details omitted.")}</figcaption>
         </figure>
 
         <div class="reader-metrics">
@@ -280,7 +280,7 @@
         ${cs.successMetrics ? `
           <section class="reader-panel">
             <h2>Success metrics &amp; AI guardrails (PRD targets)</h2>
-            <p class="reader-panel-note">Targets and counter-metrics defined for Phase 1 evaluation — clearly separated from measured post-launch results.</p>
+            <p class="reader-panel-note">Targets and counter-metrics defined for Phase 1 evaluation, clearly separated from measured post-launch results.</p>
             <div class="sm-table-wrap">
               <table class="sm-table">
                 <thead>
@@ -330,7 +330,7 @@
 
         ${cs.quotes ? `
           <section class="reader-panel">
-            <h2>Research synthesis — anonymized customer signals</h2>
+            <h2>Research synthesis: anonymized customer signals</h2>
             <p class="reader-panel-note">Themes synthesized from 7 enterprise interviews (38 gaps) and a 94-respondent Java 8 EOS survey. Individual contact names omitted.</p>
             <div class="quotes-grid">
               ${cs.quotes

@@ -13,30 +13,31 @@ window.PORTFOLIO_DATA = {
     firstName: "Arya",
     roleTitle: "Enterprise AI & Platform Product Work",
     greeting: "Hi, I’m Arya.",
-    headlineLines: ["Enterprise AI &", "platform products"],
+    headlineLines: ["Enterprise AI", "Product Manager"],
     heroLead:
-      "At IBM, I used customer research to shape MVP scope, define testable requirements, and work with engineering on AI-assisted incident investigation.",
+      "CSPO-certified with 4 years across Tech, UX, and PM at IBM. Turned research from 7 enterprise accounts into a signed-off MVP, 13 testable user stories, and a human-in-the-loop AI workflow.",
     aboutBio:
       "Product and UX professional with 4 years at IBM in B2B enterprise software, working across product discovery, UX design, requirements definition, and DevOps automation. I turn ambiguous customer pain into clear MVP scope, testable specifications, and human-in-the-loop AI workflows.",
     email: "aryasobha2608@outlook.com",
     linkedin: "https://www.linkedin.com/in/arya-sobha",
     credly: "https://www.credly.com/users/arya-s.a55e1495",
+    medium: "https://medium.com/@aryasobha2608",
     location: "Kerala, India",
-    openTo: "PM / TPO roles · UAE",
+    openTo: "Product Owner / AI PM roles",
     certification: "CSPO · Scrum Alliance",
     certificationDates: "Aug 2026 – Aug 2028 (Active)",
     education: "B.Tech, Electronics & Communication Engineering · Sree Chitra Thirunal College of Engineering",
     languages: ["English", "Tamil", "Hindi", "French"],
     volunteering: "Mentor, IBM SkillsBuild Project-Based Learning (68 learning hours)",
-    currently: "Open to Product Manager & Technical Product Owner roles in the UAE · CSPO · IBM SkillsBuild mentor"
+    currently: "Open to Product Owner & AI PM roles · CSPO · IBM SkillsBuild mentor"
   },
 
   specSheet: [
     { label: "Name", value: "Arya S" },
-    { label: "Discipline", value: "Enterprise AI & Platform PM / UX" },
-    { label: "Based in", value: "Kerala, India" },
-    { label: "Open to", value: "UAE · PM / TPO roles" },
+    { label: "Target Roles", value: "Product Owner / AI PM" },
+    { label: "Based in", value: "Kerala, India (Open to UAE)" },
     { label: "Certified", value: "CSPO · Scrum Alliance" },
+    { label: "Experience", value: "4 years · IBM" },
     { label: "Languages", value: "English, Tamil, Hindi, French" }
   ],
 
@@ -86,12 +87,29 @@ window.PORTFOLIO_DATA = {
 
   skills: [
     "Product Discovery & JTBD",
-    "MVP Scoping & PRDs",
-    "BMAD Spec-Driven Delivery",
-    "Agentic AI & HITL Design",
-    "Competitive Benchmarking",
-    "Carbon Design System",
-    "REST / GraphQL & Telemetry"
+    "MVP Scoping & Prioritization",
+    "PRDs, Epics & Acceptance Criteria",
+    "Roadmap & Dependency Mapping",
+    "AI Evals, Guardrails & HITL",
+    "Agentic AI & BMAD Specs",
+    "Competitive & Gap Analysis",
+    "North Star KPIs & GTM Framing",
+    "Agile, Scrum & Backlog Grooming",
+    "Stakeholder Alignment & Reviews",
+    "Carbon UX & Prototyping",
+    "APIs, MCP, SQL & Telemetry"
+  ],
+
+  blogs: [
+    {
+      platform: "Medium",
+      tag: "Agentic AI · Product Specs",
+      title: "From Agile to Agentic Agile: Why AI Agents Need a Shared Product Specification",
+      summary:
+        "Why loose prompting breaks down in multi-agent workflows, and how canonical SPEC.md documents, append-only decision logs, and clear acceptance criteria keep Analyst, PM, UX, Architect, and Developer agents aligned.",
+      url: "https://medium.com/@aryasobha2608/from-agile-to-agentic-agile-why-ai-agents-need-a-shared-product-specification-3cdf22a81adf",
+      cta: "Read on Medium ↗"
+    }
   ],
 
   tools: [
@@ -156,7 +174,7 @@ window.PORTFOLIO_DATA = {
       title: "IBM QRadar Automated False Positive Detection (QSpy)",
       org: "IBM Developer Jumpstart Program · Team Lead",
       summary:
-        "Led the QSpy data science model addressing enterprise alert fatigue—over 10,000 daily alerts with 52% false positives. Designed around ML classification, customizable thresholds, and real-time alerting with a North Star metric of 90% false-positive reduction and up to 40% efficiency gain.",
+        "Led the QSpy data science model tackling enterprise alert fatigue: over 10,000 daily alerts with 52% false positives. Designed around ML classification, customizable thresholds, and real-time alerting, with a North Star target of 90% fewer false positives and up to 40% efficiency gain.",
       highlights: ["10,000+ daily alerts", "52% false positives", "90% reduction North Star"],
       link: "https://lnkd.in/p/gnh32CjS",
       linkLabel: "View LinkedIn post ↗"
@@ -164,7 +182,7 @@ window.PORTFOLIO_DATA = {
     {
       index: "02",
       tag: "Speaker Recognition",
-      title: "Certificate of Appreciation — IBM SkillsBuild",
+      title: "Certificate of Appreciation: IBM SkillsBuild",
       org: "Micro Internship · Data Analytics using Python",
       summary:
         "Awarded a certificate of appreciation by IBM SkillsBuild for serving as a guest speaker in their Micro Internship on Data Analytics using Python, guiding learners on practical analytics workflows and problem framing.",
@@ -178,7 +196,7 @@ window.PORTFOLIO_DATA = {
       title: "Project-Based Learning Mentor",
       org: "IBM SkillsBuild PBL · 68 Learning Hours",
       summary:
-        "Mentored student teams end-to-end on web development and data analytics projects—running structured review sessions, clarifying scope, and helping learners deliver working prototypes.",
+        "Mentored student teams end-to-end on web development and data analytics projects. Ran structured review sessions, clarified scope, and helped learners ship working prototypes.",
       highlights: ["68 learning hours", "Student teams", "Web & Data"],
       link: "https://lnkd.in/p/g9t6Kn_g",
       linkLabel: "View LinkedIn post ↗"
@@ -337,7 +355,7 @@ window.PORTFOLIO_DATA = {
         { value: "5", label: "Strategic Runtime Intelligence pillars" }
       ],
       evidence: [
-        { label: "Discovery Finding", detail: "5 of 7 interviewed enterprise accounts already operated homegrown or third-party AIOps stacks—so replacing them was a non-starter." },
+        { label: "Discovery Finding", detail: "5 of 7 interviewed enterprise accounts already operated homegrown or third-party AIOps stacks, so replacing them was a non-starter." },
         { label: "Strategic Choice", detail: "Positioned Runtime Intelligence to complement existing alerts via read-only MCP connectors and IBM L2 diagnostic playbooks." },
         { label: "Handoff Value", detail: "Mapped sequencing and integration dependencies across a proposed 6-month roadmap with Product and Engineering." }
       ],
@@ -355,7 +373,7 @@ window.PORTFOLIO_DATA = {
       ],
       challenge: "Enterprise WebSphere teams already ran Dynatrace, Datadog, Splunk, or internal tooling. Building a competing observability suite would duplicate effort and stall adoption.",
       approach: [
-        "Synthesized 7 enterprise interviews (38 operational gaps) and a 94-respondent Java 8 EOS survey — 73% rated workloads critical and 4 of 7 had hard BYO-LLM governance blocks.",
+        "Synthesized 7 enterprise interviews (38 operational gaps) and a 94-respondent Java 8 EOS survey. 73% rated workloads critical, and 4 of 7 had hard BYO-LLM governance blocks.",
         "Benchmarked AIOps tools across 12 dimensions plus a Dynatrace Davis AI UX audit, pinpointing WAS-specific JVM diagnostics and wsadmin scripts as the moat.",
         "Extended the backlog with a 38-gap customer analysis across 11 accounts and aligned Product & Engineering on Phase 1 (complement) vs Phase 2 (RI execution & skill learning)."
       ],
@@ -363,10 +381,10 @@ window.PORTFOLIO_DATA = {
       quotes: [
         { text: "If I cannot verify it, I cannot trust it and I cannot act on it.", role: "SRE Lead · Enterprise E-Commerce (Spring Boot / K8s)" },
         { text: "By the time we do a thread dump, the problem has gone or vanished.", role: "SRE Lead · Data Platform (Java / K8s)" },
-        { text: "I want it where I already am — in the Admin Console. If it is somewhere else I won’t use it.", role: "Platform Engineer · Airline (WAS ND 90%, Liberty EKS)" },
+        { text: "I want it where I already am, in the Admin Console. If it is somewhere else I won’t use it.", role: "Platform Engineer · Airline (WAS ND 90%, Liberty EKS)" },
         { text: "The default window is 24 hours, but issues can develop over days or weeks. By the time an alert fires, the earlier signal is gone.", role: "Observability Engineer · E-Commerce" }
       ],
-      reflection: "Earlier in discovery, I would have separated 'problem detection' from 'customer business impact' sooner—two accounts lost 3–4 hours just querying SQL tables to identify affected customers before JVM diagnosis even started. Making business-impact correlation visible in the initial prioritization matrix saved two late review cycles.",
+      reflection: "Earlier in discovery, I would have separated 'problem detection' from 'customer business impact' sooner. Two accounts lost 3–4 hours just querying SQL tables to identify affected customers before JVM diagnosis even started. Making business-impact correlation visible in the initial prioritization matrix saved two late review cycles.",
       economics: {
         volumeLabel: "Monthly Incidents Investigated",
         rateLabel: "Share Assisted by Pre-built Playbooks",
@@ -403,7 +421,7 @@ window.PORTFOLIO_DATA = {
         { value: "8 / 8", label: "Workstream milestones achieved" }
       ],
       evidence: [
-        { label: "2-Panel Live Canvas", detail: "Embedded investigation + AI panel inside the WAS Admin Console—avoiding infrastructure re-architecture." },
+        { label: "2-Panel Live Canvas", detail: "Embedded investigation and AI panel inside the WAS Admin Console, avoiding infrastructure re-architecture." },
         { label: "Human-in-the-Loop Gate", detail: "Hard approval gate and risk annotations on every recommended action; zero silent auto-writes." },
         { label: "One-Click L2 Handoff", detail: "Auto-packages diagnostic context and citations, targeting 45+ minutes of manual MustGather/PMR prep." }
       ],
@@ -464,7 +482,7 @@ window.PORTFOLIO_DATA = {
           ac: "Embedded Admin Console drawer; identical team inquiries return cached findings with 0 new tokens spent."
         }
       ],
-      reflection: "If I ran this workstream again, I would lock the AI evaluation rubric (golden JVM failure set, citation-check threshold, and per-session token cap—after one customer lost $80 in a single unguarded MCP session) BEFORE iterating on UI flows. Defining evals alongside discovery prevents late-stage scope churn.",
+      reflection: "If I ran this workstream again, I would lock the AI evaluation rubric (golden JVM failure set, citation-check threshold, and per-session token cap, after one customer lost $80 in a single unguarded MCP session) BEFORE iterating on UI flows. Defining evals alongside discovery prevents late-stage scope churn.",
       economics: {
         volumeLabel: "Monthly L2 Escalations",
         rateLabel: "Share Deflected / Accelerated",
@@ -493,7 +511,7 @@ window.PORTFOLIO_DATA = {
       image: "assets/img/work/work-03.png",
       artifactImage: "assets/img/was-ai-story-studio.jpg",
       artifactAlt: "WAS AI Story Studio web app interface showing user stories table with MVP scope, priority, and review status",
-      artifactCaption: "Real built artifact — WAS AI Story Studio (IBM Carbon web app) used during 14 stakeholder review cycles to track In MVP vs Out of MVP stories, priorities, and review status.",
+      artifactCaption: "Real built artifact: WAS AI Story Studio (IBM Carbon web app), used during 14 stakeholder review cycles to track In MVP vs Out of MVP stories, priorities, and review status.",
       diagramType: "bmad",
       category: "Prototyping",
       type: "Stakeholder Alignment",
@@ -564,7 +582,7 @@ window.PORTFOLIO_DATA = {
       ],
       evidence: [
         { label: "Single Source of Truth", detail: "Analyst, PM, UX, Architect, and Developer agents pass structured artifacts instead of loose prompts." },
-        { label: "Append-Only Decision Log", detail: "Every review change appends to the log and regenerates SPEC.md—preserving full audit history." },
+        { label: "Append-Only Decision Log", detail: "Every review change appends to the log and regenerates SPEC.md, preserving full audit history." },
         { label: "Developer Guardrails", detail: "Produces 9 build-ready stories with explicit acceptance criteria and bounded MCP tool access." }
       ],
       roadmap: {

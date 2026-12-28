@@ -74,7 +74,7 @@
           (s, i) => `
           <li>
             <span class="skill-text">${esc(s)}</span>
-            <span class="skill-idx">0${i + 1}</span>
+            <span class="skill-idx">${String(i + 1).padStart(2, "0")}</span>
           </li>
         `
         )
@@ -184,7 +184,7 @@
       badgeGrid.innerHTML = data.credlyBadges
         .map(
           (b, i) => `
-          <a class="badge-tile" href="${esc(b.href)}" target="_blank" rel="noopener" title="${esc(b.title)} — ${esc(b.issuer)} (${esc(b.issued)})" data-fade-up data-delay="${Math.min(0.4, i * 0.03).toFixed(2)}" data-y="20">
+          <a class="badge-tile" href="${esc(b.href)}" target="_blank" rel="noopener" title="${esc(b.title)} | ${esc(b.issuer)} (${esc(b.issued)})" data-fade-up data-delay="${Math.min(0.4, i * 0.03).toFixed(2)}" data-y="20">
             <div class="badge-img-wrap">
               <img src="${esc(b.img)}" alt="${esc(b.title)} Credly badge" width="110" height="110" loading="lazy">
             </div>
@@ -195,6 +195,26 @@
         )
         .join("");
     }
+  }
+
+  function renderBlogs() {
+    const blogGrid = document.getElementById("blogs-grid");
+    if (!blogGrid || !data.blogs) return;
+    blogGrid.innerHTML = data.blogs
+      .map(
+        (b, i) => `
+        <a class="blog-card" href="${esc(b.url)}" target="_blank" rel="noopener" data-fade-up data-delay="${(i * 0.08).toFixed(2)}" data-y="28">
+          <div class="blog-meta">
+            <span class="ach-tag">${esc(b.platform)}</span>
+            <span class="blog-topic">${esc(b.tag)}</span>
+          </div>
+          <h3 class="blog-title">${esc(b.title)}</h3>
+          <p class="blog-summary">${esc(b.summary)}</p>
+          <span class="ach-link">${esc(b.cta)}</span>
+        </a>
+      `
+      )
+      .join("");
   }
 
   function renderContactAndFooter() {
@@ -264,6 +284,7 @@
   renderMarqueeBand();
   renderSelectedWorks();
   renderAchievements();
+  renderBlogs();
   renderContactAndFooter();
   Motion.autoBind();
 
