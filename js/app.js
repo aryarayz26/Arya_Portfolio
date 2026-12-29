@@ -24,7 +24,7 @@
       case "wellsfargo":
         return `<svg viewBox="0 0 160 28" role="img" aria-label="Wells Fargo"><text x="80" y="20" text-anchor="middle" font-family="Georgia, serif" font-size="15.5" font-weight="700" letter-spacing="1.4">WELLS FARGO</text></svg>`;
       case "visa":
-        return `<svg viewBox="0 0 90 28" role="img" aria-label="Visa"><text x="45" y="22" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800" font-style="italic" letter-spacing="1.6">VISA</text></svg>`;
+        return `<svg viewBox="0 0 90 28" role="img" aria-label="Visa"><text x="45" y="22" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="700" letter-spacing="1.6">VISA</text></svg>`;
       case "united":
         return `<svg viewBox="0 0 130 28" role="img" aria-label="United"><circle cx="18" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 14h18M18 5c-4 3-4 15 0 18M18 5c4 3 4 15 0 18" fill="none" stroke="currentColor" stroke-width="1.1"/><text x="36" y="20" font-family="Plus Jakarta Sans, sans-serif" font-size="16" font-weight="700" letter-spacing="1.8">UNITED</text></svg>`;
       case "mitsubishi":
@@ -223,7 +223,7 @@
     if (contactActions) {
       contactActions.innerHTML = `
         <a class="btn btn-solid" href="mailto:${esc(p.email)}">${esc(p.email)} <span class="btn-arrow" aria-hidden="true">→</span></a>
-        <button type="button" class="btn btn-ghost" id="copy-email-btn">Copy Email</button>
+        <button type="button" class="btn btn-ghost" id="copy-email-btn">Copy email</button>
         <a class="btn btn-ghost" href="${esc(p.linkedin)}" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="btn btn-ghost" href="${esc(p.credly)}" target="_blank" rel="noopener">Credly ↗</a>
       `;
@@ -245,7 +245,7 @@
         <a class="footer-link" href="mailto:${esc(p.email)}">${esc(p.email)}</a>
         <a class="footer-link" href="${esc(p.linkedin)}" target="_blank" rel="noopener">linkedin.com/in/arya-sobha ↗</a>
         <a class="footer-link" href="${esc(p.credly)}" target="_blank" rel="noopener">Credly CSPO Badge ↗</a>
-        <p class="footer-copy-text" style="margin-top:8px;">${esc(p.location)}</p>
+        <p class="footer-copy-text footer-location">${esc(p.location)}</p>
       `;
     }
 

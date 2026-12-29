@@ -51,4 +51,29 @@
     window.addEventListener("scroll", onScroll, { passive: true });
   }
   onScroll();
+
+  // Active section indicator via IntersectionObserver
+  const navLinks = Array.from(nav.querySelectorAll('.nav-link[href^="#"]'));
+  const sectionMap = navLinks
+    .map((link) => {
+      const id = link.getAttribute("href").slice(1);
+      const sec = document.getElementById(id);
+      return sec ? { link, sec } : null;
+    })
+    .filter(Boolean);
+
+  if (sectionMap.length && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          navLinks.forEach((l) => l.classList.remove("is-active"));
+          const match = sectionMap.find((m) => m.sec === entry.target);
+          if (match) match.link.classList.add("is-active");
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px", threshold: 0 }
+    );
+    sectionMap.forEach((m) => io.observe(m.sec));
+  }
 })();

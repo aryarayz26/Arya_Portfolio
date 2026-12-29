@@ -350,7 +350,7 @@
         ${cs.reflection ? `
           <section class="reader-panel reflection-panel">
             <h2>What I’d do differently</h2>
-            <p style="margin:0;color:var(--ink);line-height:1.65;">${esc(cs.reflection)}</p>
+            <p class="reflection-copy">${esc(cs.reflection)}</p>
           </section>
         ` : ""}
 

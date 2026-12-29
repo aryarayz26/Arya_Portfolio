@@ -23,8 +23,8 @@
   --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Signature easing (exact value from reference site) */
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Signature easing (redesign-existing-projects base curve) */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Fluid scale (mirrors reference site --u / --pad system) */
   --u: calc(min(100vw, 1920px) / 1920);

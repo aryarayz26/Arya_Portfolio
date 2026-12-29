@@ -1,6 +1,6 @@
 /* ==========================================================================
    MOTION PRIMITIVES — Exact Jiya Framer Motion Values in Vanilla JS
-   - Signature easing: cubic-bezier(0.16, 1, 0.3, 1)
+   - Signature easing: cubic-bezier(0.22, 1, 0.36, 1)
    - letterDrop (G): y 135% + rotate 6deg -> 0, 1.1s, step 0.045s (default)
    - fadeUp (U): opacity 0 + y 36 -> 1 + 0, 1.0s, once, amount 0.2
    - slideX: opacity 0 + x ±24 -> 1 + 0, 1.0s
@@ -8,7 +8,7 @@
    ========================================================================== */
 
 (function () {
-  const EASE = "cubic-bezier(0.16, 1, 0.3, 1)";
+  const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function splitLetterDrop(el, opts = {}) {

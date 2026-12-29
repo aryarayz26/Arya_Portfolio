@@ -5,7 +5,7 @@
 .case-reader {
   position: relative;
   z-index: 6;
-  min-height: 100svh;
+  min-height: 100dvh;
   background: var(--paper);
   color: var(--ink);
   padding: clamp(92px, 9vw, 128px) 0 88px;
@@ -430,9 +430,9 @@ details.reader-panel summary {
 
 .quote-card {
   margin: 0;
-  padding: 18px 20px;
+  padding: 24px;
   background: var(--paper);
-  border-left: 3px solid var(--ink);
+  border: 1px solid var(--hairline);
 }
 
 .quote-card blockquote {
@@ -489,8 +489,8 @@ details.reader-panel summary {
 
 .story-as {
   margin: 0 0 8px;
-  font-style: italic;
-  font-size: 0.86rem;
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--ink-soft);
 }
 
@@ -506,7 +506,14 @@ details.reader-panel summary {
 
 .reflection-panel {
   background: var(--sage);
-  border-left: 4px solid var(--ink);
+  border: 1px solid var(--ink);
+}
+
+.reflection-copy {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.65;
+  max-width: 65ch;
 }
 
 @media (max-width: 720px) {

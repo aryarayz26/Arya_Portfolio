@@ -4,17 +4,24 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Arya S: Enterprise AI & platform product work from IBM. Customer research, MVP scoping, testable requirements, and BMAD agentic workflows.">
-  <title>Arya S · Enterprise AI &amp; Platform Products</title>
+  <meta property="og:title" content="Arya S · Enterprise AI Product Manager">
+  <meta property="og:description" content="CSPO-certified with 4 years across Tech, UX, and PM at IBM. Case studies, PRD artifacts, BMAD multi-agent workflow, and achievements.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/img/was-ai-story-studio.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Arya S · Enterprise AI Product Manager">
+  <meta name="twitter:description" content="4 years across Tech, UX, and PM at IBM. Case studies, BMAD multi-agent specs, and Credly credentials.">
+  <title>Arya S · Enterprise AI Product Manager</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="icon" href="data:,">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2326302a'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-size='28' fill='%23f6f5ed'%3EAS%3C/text%3E%3C/svg%3E">
 
   <link rel="stylesheet" href="css/tokens.css">
-  <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/sections.css?v=5">
-  <link rel="stylesheet" href="css/case.css?v=4">
+  <link rel="stylesheet" href="css/base.css?v=6">
+  <link rel="stylesheet" href="css/sections.css?v=10">
+  <link rel="stylesheet" href="css/case.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#hello">Skip to content</a>
@@ -31,6 +38,10 @@
         <a class="nav-link" href="#achievements">Achievements</a>
         <a class="nav-link" href="#writing">Blogs</a>
         <a class="nav-link" href="resume.html">Resume</a>
+        <button type="button" class="cmdk-trigger" data-cmdk-open aria-label="Open quick jump menu">
+          <span>Jump</span>
+          <kbd>⌘K</kbd>
+        </button>
       </div>
       <button class="nav-burger" type="button" data-nav-burger aria-label="Toggle navigation menu" aria-expanded="false">
         <span></span>
@@ -72,44 +83,49 @@
                   CSPO-certified with 4 years across Tech, UX, and PM at IBM. Turned research from 7 enterprise accounts into a signed-off MVP, 13 testable user stories, and a human-in-the-loop AI workflow.
                 </p>
                 <div class="hero-actions">
-                  <a class="btn btn-solid" href="#works">Case Studies <span class="btn-arrow" aria-hidden="true">→</span></a>
-                  <a class="btn btn-ghost" href="#contact">Hire Me</a>
+                  <a class="btn btn-solid" href="#works">Case studies <span class="btn-arrow" aria-hidden="true">→</span></a>
+                  <a class="btn btn-ghost" href="#contact">Hire me</a>
                 </div>
+                <ul class="hero-proof" aria-label="Quick highlights">
+                  <li>IBM · 4 yrs</li>
+                  <li>7 enterprise accounts</li>
+                  <li>13 PRD stories</li>
+                  <li>CSPO certified</li>
+                </ul>
               </div>
             </div>
 
-            <div class="hero-portrait-col" data-portrait-home>
-              <div class="portrait-travel" data-portrait-travel>
-                <div class="hero-portrait-frame" data-flow-start>
-                  <div class="hero-portrait-mask" data-portrait-mask>
-                    <img
-                      class="hero-portrait-img"
-                      data-portrait-img
-                      src="assets/img/arya.png?v=2"
-                      alt="Black and white portrait of Arya S"
-                      width="380"
-                      height="703"
-                    >
-                  </div>
+            <div class="hero-portrait-col">
+              <div class="hero-portrait-frame">
+                <div class="hero-portrait-mask" data-portrait-mask>
+                  <img
+                    class="hero-portrait-img"
+                    data-portrait-img
+                    src="assets/img/arya.png?v=2"
+                    alt="Black and white portrait of Arya S"
+                    width="380"
+                    height="703"
+                  >
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <!-- ABOUT ME — Portrait glides into the left sage frame on scroll -->
+        <!-- ABOUT ME — Sticky Editorial Split (jitter-free native CSS sticky) -->
         <section class="about-section" id="about" aria-labelledby="about-title">
           <div class="shell about-grid">
-            <div class="about-portrait-stage" aria-hidden="true">
-              <div class="about-portrait-slot" data-portrait-target>
-                <div class="about-portrait-backdrop" data-about-frame>
-                  <div class="about-portrait-caption">
-                    <span>Arya S</span>
-                    <span>IBM · CSPO</span>
-                  </div>
+            <aside class="about-sticky-col" aria-label="Profile card">
+              <div class="about-sticky-card">
+                <div class="about-sticky-media">
+                  <img src="assets/img/arya-about.jpg" alt="Arya S standing beside the IBM logo wall" width="825" height="1100" loading="lazy">
+                </div>
+                <div class="about-sticky-meta">
+                  <strong>Arya S</strong>
+                  <span>IBM · CSPO</span>
                 </div>
               </div>
-            </div>
+            </aside>
 
             <div class="about-inner">
               <p class="about-kicker">01 · Profile</p>
@@ -117,7 +133,19 @@
               <p class="about-text" data-word-reveal>
                 Product and UX professional with 4 years at IBM in B2B enterprise software, working across product discovery, UX design, requirements definition, and DevOps automation. I turn ambiguous customer pain into clear MVP scope, testable specifications, and human-in-the-loop AI workflows.
               </p>
-              <span class="about-dot" data-about-dot aria-hidden="true"></span>
+
+              <dl class="about-stats" data-fade-up data-y="24">
+                <div><dt>4 yrs</dt><dd>IBM Tech, UX &amp; PM</dd></div>
+                <div><dt>7</dt><dd>Enterprise accounts</dd></div>
+                <div><dt>14</dt><dd>Review cycles to sign-off</dd></div>
+                <div><dt>8 / 8</dt><dd>Milestones delivered</dd></div>
+              </dl>
+
+              <ol class="about-path" data-fade-up data-delay="0.08" data-y="24">
+                <li><span>2022–2023</span><strong>DevOps &amp; APIs</strong><p>Python, REST/GraphQL release dashboards, V8 tests, Prometheus &amp; Grafana.</p></li>
+                <li><span>2024–2026</span><strong>Enterprise UX &amp; Discovery</strong><p>7-account research synthesis, Carbon Design System, 12-tool AIOps benchmark.</p></li>
+                <li><span>2026</span><strong>AI Product Definition</strong><p>WebSphere 10 AI PRD, 6 epics, 13 user stories, BMAD multi-agent specs &amp; CSPO.</p></li>
+              </ol>
             </div>
           </div>
         </section>
@@ -125,7 +153,7 @@
 
       <!-- STEP 3: THE SPEC SHEET (grid sweep wipe + 4 numbered cards + top 5 logos) -->
       <section class="spec-section" id="background" data-grid="sweep" aria-labelledby="spec-title">
-        <div class="shell" style="position:relative;z-index:2;">
+        <div class="shell spec-shell">
           <div class="spec-top">
             <div>
               <p class="spec-kicker">02 · Background</p>
@@ -263,7 +291,7 @@
           <div>
             <h2 class="footer-heading">Currently</h2>
             <p class="footer-copy-text" id="footer-currently"></p>
-            <a class="footer-link" href="resume.html" style="margin-top:10px;">View printable résumé →</a>
+            <a class="footer-link footer-resume-link" href="resume.html">View printable résumé →</a>
           </div>
         </div>
         <div class="footer-bottom">
@@ -277,17 +305,17 @@
   <!-- CASE STUDY READER VIEW (#case-study/<slug>) -->
   <article id="case-study-view" class="case-reader hidden" hidden aria-labelledby="case-title"></article>
 
-  <script src="js/data.js?v=5"></script>
+  <script src="js/data.js?v=6"></script>
   <script src="js/smooth-scroll.js?v=3"></script>
   <script src="js/motion.js"></script>
   <script src="js/grid.js"></script>
   <script src="js/cursor-fx.js"></script>
-  <script src="js/portrait-travel.js"></script>
   <script src="js/about.js"></script>
   <script src="js/bmad-agents.js"></script>
   <script src="js/particles.js"></script>
-  <script src="js/case-reader.js?v=4"></script>
-  <script src="js/nav.js"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/case-reader.js?v=6"></script>
+  <script src="js/nav.js?v=6"></script>
+  <script src="js/command-palette.js?v=7"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>

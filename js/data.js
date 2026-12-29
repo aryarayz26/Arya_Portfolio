@@ -599,7 +599,7 @@ window.PORTFOLIO_DATA = {
       ],
       challenge: "Fragmented documents (surveys, investment pitch, competitive grids, architecture notes) caused repeated misunderstandings across teams and AI assistants.",
       approach: [
-        "Distilled 5+ heterogeneous source docs into one canonical SPEC.md backed by an append-only decision log.",
+        "Distilled 5+ diverse source docs into one canonical SPEC.md backed by an append-only decision log.",
         "Structured context handoffs across 5 specialized BMAD agents: Analyst, PM, UX, Architect, and Developer.",
         "Used IBM Bob and BMAD patterns to output build-ready stories with testable guardrails."
       ],
